@@ -8,10 +8,9 @@ the patterns: where people hang out, which bus stops are busiest, and how the ci
 Built on [kepler.gl](https://github.com/keplergl/kepler.gl), the open-source geospatial analysis tool from the Urban Computing
 Foundation, used here as a library inside a custom React app.
 
-![Home page](docs/screenshot-home.png)
-![Commute playback](docs/screenshot-commutes.gif)
+**Live:** [city-pulse-lilac.vercel.app](https://city-pulse-lilac.vercel.app)
 
-> Screenshot placeholders: add `docs/screenshot-home.png` and a short `docs/screenshot-commutes.gif` recording.
+![City Pulse home page](docs/screenshot.webp)
 
 ## What you can do
 
