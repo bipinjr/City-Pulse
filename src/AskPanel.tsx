@@ -80,7 +80,7 @@ export function AskPanel({onClose, onAnswer}: {onClose: () => void; onAnswer: (a
 
   return (
     <section
-      className="ui absolute right-16 top-4 z-10 flex max-h-[min(34rem,calc(100%-10rem))] w-[22rem] flex-col overflow-hidden rounded-2xl bg-panel shadow-2xl ring-1 ring-line max-md:inset-x-2 max-md:top-2 max-md:max-h-[calc(100%-1rem)] max-md:w-auto"
+      className="ui absolute right-16 top-4 z-10 flex max-h-[min(34rem,calc(100%-10rem))] w-[22rem] flex-col overflow-hidden rounded-2xl bg-panel shadow-2xl ring-1 ring-line max-md:z-30 max-md:inset-x-2 max-md:top-2 max-md:max-h-[calc(100%-1rem)] max-md:w-auto"
       aria-label="Ask City Pulse"
     >
       <header className="flex items-center justify-between border-b border-line px-4 py-3">
