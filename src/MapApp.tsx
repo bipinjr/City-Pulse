@@ -190,13 +190,13 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
   const mood = timeFilter ? moodOf(new Date(timeFilter.value[0] + HOUR / 2).getUTCHours()) : '';
 
   return (
-    <div className="flex h-screen flex-col bg-paper text-ink">
-      <header className="ui flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line bg-panel px-5 py-3">
+    <div className="flex h-screen flex-col bg-paper text-ink max-md:h-dvh">
+      <header className="ui flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line bg-panel px-5 py-3 max-md:px-3 max-md:py-2">
         <button onClick={onHome} className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight" aria-label="City Pulse home">
           <Logo className="size-9" />
           City Pulse
         </button>
-        <nav className="flex gap-1 rounded-2xl bg-sunk p-1" aria-label="Pick a question">
+        <nav className="flex gap-1 rounded-2xl bg-sunk p-1 max-md:order-last max-md:w-full max-md:justify-between" aria-label="Pick a question">
           {PRESETS.map(p => {
             const on = active === p.id;
             return (
@@ -205,7 +205,7 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
                 onClick={() => load(p)}
                 aria-pressed={on}
                 title={p.question}
-                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors max-md:whitespace-nowrap max-md:px-3 ${
                   on ? 'bg-panel shadow-[0_1px_0_var(--line),0_2px_8px_rgba(20,26,60,0.12)]' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -215,11 +215,11 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
             );
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 max-md:ml-0 max-md:w-full">
           <button
             onClick={() => setAskOpen(o => !o)}
             aria-expanded={askOpen}
-            className="btn-auto flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold"
+            className="btn-auto flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold max-md:whitespace-nowrap max-md:px-3"
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
               <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" />
@@ -228,22 +228,23 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
           </button>
           <button
             onClick={() => dispatch(toggleModal(ADD_DATA_ID))}
-            className="rounded-xl border-2 border-line px-4 py-2 text-sm font-semibold hover:border-auto"
+            className="rounded-xl border-2 border-line px-4 py-2 text-sm font-semibold hover:border-auto max-md:whitespace-nowrap max-md:px-3"
           >
             Add your own data
           </button>
           <button
             onClick={onToggleTheme}
             aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}
-            className="grid size-10 place-items-center rounded-xl border-2 border-line hover:border-auto"
+            className="grid size-10 shrink-0 place-items-center rounded-xl max-md:ml-auto border-2 border-line hover:border-auto"
           >
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <div ref={ref} className="relative min-w-0 flex-1">
+      {/* Phones: the map sits on top and the explanation scrolls underneath it. */}
+      <div className="flex min-h-0 flex-1 max-md:flex-col max-md:overflow-y-auto">
+        <div ref={ref} className="relative min-w-0 flex-1 max-md:h-[64dvh] max-md:min-h-[27rem] max-md:flex-none">
           {width > 0 && (
             <KeplerGl
               id="map"
@@ -266,9 +267,9 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
           )}
           {isTrips && timeFilter && (
             <>
-              <div className={`ui pointer-events-none absolute top-4 rounded-2xl ${askOpen ? 'left-14' : 'left-1/2 -translate-x-1/2'} bg-panel/95 px-6 py-3 text-center shadow-xl ring-1 ring-line`}>
+              <div className={`ui pointer-events-none absolute top-4 rounded-2xl ${askOpen ? 'left-14 max-md:hidden' : 'left-1/2 -translate-x-1/2'} bg-panel/95 px-6 py-3 text-center max-md:px-4 max-md:py-2 shadow-xl ring-1 ring-line`}>
                 <p className="text-sm text-muted">Trips starting between</p>
-                <p className="whitespace-nowrap font-display text-2xl font-bold tabular-nums xl:text-3xl">
+                <p className="whitespace-nowrap font-display text-2xl font-bold tabular-nums max-md:text-lg xl:text-3xl">
                   {hhmm(timeFilter.value[0])} – {hhmm(timeFilter.value[1])}
                 </p>
                 <p className={`mt-1 text-sm font-bold ${mood.includes('rush') ? 'text-auto' : 'text-muted'}`}>{mood}</p>
@@ -287,7 +288,7 @@ function Explorer({initial, dark, onToggleTheme, onHome}: Props) {
           )}
         </div>
 
-        <aside className="ui w-80 shrink-0 overflow-y-auto border-l border-line bg-panel px-6 py-6 xl:w-96">
+        <aside className="ui w-80 shrink-0 overflow-y-auto border-l border-line bg-panel px-6 py-6 max-md:w-auto max-md:overflow-visible max-md:border-l-0 max-md:border-t xl:w-96">
           {error && <p className="mb-5 rounded-xl bg-bus/15 p-3 text-sm">{error}</p>}
 
           {preset ? (
@@ -361,10 +362,10 @@ function DayBar({counts, value, dayStart, playing, onPlay, onJump}: DayBarProps)
   const hours = Array.from({length: last - first + 1}, (_, i) => first + i);
   const max = Math.max(...counts);
   return (
-    <div className="ui absolute inset-x-4 bottom-4 flex items-center gap-5 rounded-2xl bg-panel/95 px-5 py-4 shadow-xl ring-1 ring-line">
+    <div className="ui absolute inset-x-4 bottom-4 flex items-center gap-5 rounded-2xl bg-panel/95 px-5 py-4 shadow-xl ring-1 ring-line max-md:inset-x-2 max-md:bottom-2 max-md:gap-3 max-md:px-3 max-md:py-3">
       <button
         onClick={onPlay}
-        className="btn-auto grid size-14 shrink-0 place-items-center rounded-full"
+        className="btn-auto grid size-14 shrink-0 place-items-center rounded-full max-md:size-12"
         aria-label={playing ? 'Pause the clock' : 'Play the day'}
       >
         {playing ? (
@@ -379,7 +380,7 @@ function DayBar({counts, value, dayStart, playing, onPlay, onJump}: DayBarProps)
         )}
       </button>
       <div className="min-w-0 flex-1">
-        <p className="mb-2 text-sm text-muted">Trips per hour. Tap a bar to jump to that time.</p>
+        <p className="mb-2 text-sm text-muted max-md:hidden">Trips per hour. Tap a bar to jump to that time.</p>
         <div className="flex h-16 items-end gap-1">
           {hours.map(h => {
             const t = dayStart + h * HOUR;
